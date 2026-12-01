@@ -22,8 +22,10 @@ var (
 	GithubIssueRegex = regexp.MustCompile(`^https:\/\/github\.com\/[a-zA-Z0-9_\-\.]+\/[a-zA-Z0-9_\-\.]+\/issues\/\d+$`)
 	GithubRepoRegex  = regexp.MustCompile(`^https:\/\/github\.com\/([a-zA-Z0-9_\-\.]+)(\/[a-zA-Z0-9_\-\.]+)?(\/)?$`)
 	SortPairRegex    = regexp.MustCompile(`^([A-Za-z_]+)(:(asc|desc))?$`)
-	SearchPairRegex  = regexp.MustCompile(`^([a-zA-Z0-9_\-\.]+)(:([a-zA-Z0-9_\-\.\ ]+))$`)
-	UsernameRegex    = regexp.MustCompile(`^[a-z\d]([a-z\d]|\.([a-z\d])){2,38}$`)
+	// SearchPairRegex matches a "field:value" search pair. The value may hold letters, digits, spaces and the
+	// characters _ - . @ +, which is enough for an email address. Quotes, backslashes and % are refused.
+	SearchPairRegex = regexp.MustCompile(`^([a-zA-Z0-9_\-\.]+)(:([a-zA-Z0-9_\-\.\ @+]+))$`)
+	UsernameRegex   = regexp.MustCompile(`^[a-z\d]([a-z\d]|\.([a-z\d])){2,38}$`)
 )
 
 // ValidateStruct receives any kind of type, but only performed struct or pointer to struct type.

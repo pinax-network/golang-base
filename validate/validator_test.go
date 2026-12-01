@@ -100,6 +100,26 @@ func TestSearchPairValidation(t *testing.T) {
 		Foo: "invalid",
 	})
 	assert.Error(t, err)
+
+	// an email address is a valid search value, with or without a plus tag
+	for _, value := range []string{"email:jane.doe@example.com", "email:jane.doe+billing@example.com", "email:@example.com"} {
+		err = v.ValidateStruct(struct {
+			Foo string `binding:"searchpair"`
+		}{
+			Foo: value,
+		})
+		assert.NoError(t, err, value)
+	}
+
+	// quotes, backslashes, wildcards and statement separators stay refused
+	for _, value := range []string{"name:o'brien", `name:o"brien`, `name:a\b`, "name:50%", "name:a;b", "name:a`b", "name:a(b)", "name:a:b"} {
+		err = v.ValidateStruct(struct {
+			Foo string `binding:"searchpair"`
+		}{
+			Foo: value,
+		})
+		assert.Error(t, err, value)
+	}
 }
 
 func TestEosAccountValidation(t *testing.T) {
